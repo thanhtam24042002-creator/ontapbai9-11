@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập HSK 1 - Bài 9 đến 11</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --danger-color: #c0392b;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .control-panel {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select, button {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button.btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+        }
+
+        button.btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .audio-box {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+        }
+
+        .options-list li {
+            margin-bottom: 8px;
+        }
+
+        .options-list label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .transcript-box {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f2f6;
+            border-left: 4px solid var(--secondary-color);
+            display: none;
+            font-size: 14px;
+        }
+
+        .result-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .result-box.correct {
+            background: #d4edda;
+            color: var(--success-color);
+        }
+
+        .result-box.incorrect {
+            background: #f8d7da;
+            color: var(--danger-color);
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+
+        #score-board {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Trang Web Ôn Tập HSK 1 (Bài 9 - 11)</h1>
+    <p>Phần Nghe Hiểu & Đọc Hiểu</p>
+</header>
+
+<div class="container">
+    <!-- Cài đặt giọng đọc -->
+    <div class="control-panel">
+        <div class="control-group">
+            <label for="voiceSelect"><strong>Giọng đọc:</strong></label>
+            <select id="voiceSelect"></select>
+        </div>
+        <div class="control-group">
+            <label for="speedSelect"><strong>Tốc độ:</strong></label>
+            <select id="speedSelect">
+                <option value="0.75">Chậm (75%)</option>
+                <option value="1.0" selected>Bình thường</option>
+                <option value="1.25">Tự nhiên / Nhanh</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Thanh chuyển phần -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('listening')">Phần I. Nghe Hiểu (25 câu)</button>
+        <button class="tab-btn" onclick="switchTab('reading')">Phần II. Đọc Hiểu (25 câu)</button>
+    </div>
+
+    <div id="score-board"></div>
+
+    <div id="listening-section" class="section-content active">
+        <h2>Phần I. Nghe Hiểu</h2>
+        <div id="listening-questions"></div>
+    </div>
+
+    <div id="reading-section" class="section-content">
+        <h2>Phần II. Đọc Hiểu</h2>
+        <div id="reading-questions"></div>
+    </div>
+
+    <div class="submit-container">
+        <button class="submit-btn" onclick="submitTest()">Nộp Bài & Xem Kết Quả</button>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu câu hỏi được trích xuất hoàn chỉnh
+    const listeningData = [
+        // A. Nghe và chọn đáp án đúng (1-15)
+        { id: 1, type: "mc", audio: "A：你的小猫在哪里？ B：我的小猫在那儿。", question: "小猫在哪里？", options: ["学校", "那儿", "医院", "家"], answer: 1 },
+        { id: 2, type: "mc", audio: "A：小狗在哪里？ B：小狗在椅子下面。", question: "小狗在哪里？", options: ["椅子上", "桌子上", "椅子下面", "医院"], answer: 2 },
+        { id: 3, type: "mc", audio: "A：你在哪里工作？ B：我在学校工作。", question: "她在哪里工作？", options: ["医院", "学校", "商店", "家"], answer: 1 },
+        { id: 4, type: "mc", audio: "A：你儿子在哪里工作？ B：我儿子在咖啡店工作。", question: "她儿子在哪里工作？", options: ["学校", "商店", "医院", "咖啡店"], answer: 3 },
+        { id: 5, type: "mc", audio: "A：你女儿在哪里工作？ B：我女儿在医院工作，她是医生。", question: "她儿子做什么工作？", options: ["老师", "医生", "学生", "朋友"], answer: 1 },
+        { id: 6, type: "mc", audio: "A：你爸爸在家吗？ B：不在家。 A：他在哪里呢？ B：他在医院。", question: "爸爸在哪里？", options: ["家", "学校", "医院", "商店"], answer: 2 },
+        { id: 7, type: "mc", audio: "A：你爸爸做什么工作？ B：我爸爸是汉语老师。", question: "爸爸做什么工作？", options: ["医生", "老师", "学生", "商店"], answer: 1 },
+        { id: 8, type: "mc", audio: "A：桌子上有什么？ B：桌子上有一个电脑和两本书。", question: "桌子上有什么？", options: ["电脑和书", "杯子和书", "电脑和茶", "书和椅子"], answer: 0 },
+        { id: 9, type: "mc", audio: "A：杯子在哪里？ B：杯子在桌子里。", question: "杯子在哪里？", options: ["桌子上", "桌子里", "椅子下面", "椅子上"], answer: 1 },
+        { id: 10, type: "mc", audio: "A：前面那个人叫什么名字？ B：她叫王方，在医院工作。", question: "王方在哪里工作？", options: ["学校", "商店", "医院", "家"], answer: 2 },
+        { id: 11, type: "mc", audio: "A：后面那个人叫什么名字？ B：他叫李月，在商店工作。", question: "李月在哪里工作？", options: ["医院", "商店", "学校", "北京"], answer: 1 },
+        { id: 12, type: "mc", audio: "A：这儿有人吗？ B：没有。 A：我能坐这儿吗？ B：请坐。", question: "这个人能坐这儿吗？", options: ["能", "不能", "不知道", "没有"], answer: 0 },
+        { id: 13, type: "mc", audio: "A：你能在这儿写你的名字吗？ B：能。", question: "她能做什么？", options: ["喝茶", "写名字", "看电影", "吃饭"], answer: 1 },
+        { id: 14, type: "mc", audio: "A：现在几点？ B：现在十点十五分。", question: "现在几点？", options: ["十点", "十点十五分", "十一点十分", "十点半"], answer: 1 },
+        { id: 15, type: "mc", audio: "A：你家中午几点吃饭？ B：十二点吃饭。", question: "她家几点吃饭？", options: ["十一点", "十二点", "一点", "两点"], answer: 1 },
+        
+        // B. Nghe và phán đoán Đúng / Sai (16-25)
+        { id: 16, type: "tf", audio: "我儿子在医院工作，他是医生。", statement: "他儿子学校院工作。", options: ["Đúng", "Sai"], answer: 1 },
+        { id: 17, type: "tf", audio: "我爸爸不在家，他在医院。", statement: "爸爸在家。", options: ["Đúng", "Sai"], answer: 1 },
+        { id: 18, type: "tf", audio: "小狗在椅子下面。", statement: "小狗在椅子下面。", options: ["Đúng", "Sai"], answer: 0 },
+        { id: 19, type: "tf", audio: "我妹妹今年20岁了，在咖啡店工作。", statement: "我妹妹在医院工作。", options: ["Đúng", "Sai"], answer: 1 },
+        { id: 20, type: "tf", audio: "桌子上有一个电脑，电脑不是我的。", statement: "桌子上有电脑和书。", options: ["Đúng", "Sai"], answer: 1 },
+        { id: 21, type: "tf", audio: "桌子上的杯子73块钱。", statement: "杯子在桌子上。", options: ["Đúng", "Sai"], answer: 0 },
+        { id: 22, type: "tf", audio: "这儿有人吗？没有。", statement: "这儿有人。", options: ["Đúng", "Sai"], answer: 1 },
+        { id: 23, type: "tf", audio: "我明天上午七点想去学校学汉语。", statement: "明天上午8点我去学校。", options: ["Đúng", "Sai"], answer: 0 },
+        { id: 24, type: "tf", audio: "爸爸在医院工作，他今天下午五点前回家。", statement: "爸爸下午五点回家。", options: ["Đúng", "Sai"], answer: 0 },
+        { id: 25, type: "tf", audio: "星期五前能回家吗？能。", statement: "星期五前不能回家。", options: ["Đúng", "Sai"], answer: 1 }
+    ];
+
+    const readingData = [
+        // A. Chọn đáp án đúng (26-40)
+        { id: 26, text: "李月的小猫______这儿。", options: ["是", "在", "有", "能"], answer: 1 },
+        { id: 27, text: "你的妈妈在______工作？", options: ["什么", "谁", "哪里", "几"], answer: 2 },
+        { id: 28, text: "我______学校工作。", options: ["是", "在", "有", "能"], answer: 1 },
+        { id: 29, text: "我儿子在医院工作，他是______。", options: ["学生", "老师", "医生", "朋友"], answer: 2 },
+        { id: 30, text: "“哪里” dùng để hỏi:", options: ["Ai", "Ở đâu", "Bao nhiêu", "Khi nào"], answer: 1 },
+        { id: 31, text: "Chọn câu đúng:", options: ["我工作在学校。", "我在学校工作。", "我学校在工作。", "在学校我工作。"], answer: 1 },
+        { id: 32, text: "桌子______有四本书。", options: ["上", "外", "前", "后"], answer: 0 },
+        { id: 33, text: "我的杯子在桌子______。", options: ["老师", "里", "医院", "工作"], answer: 1 },
+        { id: 34, text: "桌子上有一个电脑______一本书。", options: ["吗", "和", "在", "能"], answer: 1 },
+        { id: 35, text: "我______坐这儿吗？", options: ["是", "有", "能", "在"], answer: 2 },
+        { id: 36, text: "“请坐” là:", options: ["Một câu hỏi", "Một lời mời/yêu cầu lịch sự", "Một câu phủ định", "Một câu hỏi địa điểm"], answer: 1 },
+        { id: 37, text: "桌子上有一个电脑和______本书。", options: ["一", "一台", "一个", "一块"], answer: 0 },
+        { id: 38, text: "现在______？", options: ["什么", "哪里", "几点", "谁"], answer: 2 },
+        { id: 39, text: "5:30 có thể nói:", options: ["五点三十分", "五点半", "A và B đều đúng", "五分三点"], answer: 2 },
+        { id: 40, text: "2:00 trong tiếng Trung là:", options: ["二点", "两点", "二分", "两分"], answer: 1 },
+
+        // B. Đọc và trả lời (41-50)
+        { id: 41, passage: "Đoạn 1: 我家有一只猫和一只狗。小猫在那儿。小狗在椅子下面。", text: "小猫在哪里？", options: ["医院", "那儿", "学校", "家"], answer: 1 },
+        { id: 42, passage: "Đoạn 1: 我家有一只猫和一只狗。小猫在那儿。小狗在椅子下面。", text: "小狗在哪里？", options: ["桌子上", "椅子上", "椅子下面", "医院"], answer: 2 },
+        { id: 43, passage: "Đoạn 2: 我的爸爸今年55岁。他会说英语和越南语。他在医院工作，他是医生。", text: "爸爸在哪里工作？", options: ["学校", "商店", "医院", "家"], answer: 2 },
+        { id: 44, passage: "Đoạn 2: 我的爸爸今年55岁。他会说英语和越南语。他在医院工作，他是医生。", text: "爸爸会说什么语言？", options: ["日语", "英语", "法语", "汉语"], answer: 1 },
+        { id: 45, passage: "Đoạn 3: 昨天我去商店买了一个杯子和一本书。现在杯子在桌子上。书在桌子里。", text: "桌子上有什么？", options: ["电脑", "书", "杯子", "书和杯子"], answer: 2 },
+        { id: 46, passage: "Đoạn 3: 昨天我去商店买了一个杯子和一本书。现在杯子在桌子上。书在桌子里。", text: "书在哪里？", options: ["桌子上", "桌子里", "椅子下面", "桌子下"], answer: 1 },
+        { id: 47, passage: "Đoạn 3: 昨天我去商店买了一个杯子和一本书。现在杯子在桌子上。书在桌子里。", text: "“我”买了什么？", options: ["电脑", "电脑和书", "杯子和电脑", "杯子和书"], answer: 3 },
+        { id: 48, passage: "Đoạn 4: 现在上午十点十分。今天中午我十二点吃饭。我下午六点回家。我晚上七点三十分想去看电影。", text: "现在几点？", options: ["九点十分", "十点", "十点十分", "十一点十分"], answer: 2 },
+        { id: 49, passage: "Đoạn 4: 现在上午十点十分。今天中午我十二点吃饭。我下午六点回家。我晚上七点三十分想去看电影。", text: "“我”什么时候回家？", options: ["中午十二点", "下午五点", "下午六点", "六点三十分"], answer: 2 },
+        { id: 50, passage: "Đoạn 4: 现在上午十点十分。今天中午我十二点吃饭。我下午六点回家。我晚上七点三十分想去看电影。", text: "我想什么时候去看电影？", options: ["五点", "六点", "七点三十分", "十二点"], answer: 2 }
+    ];
+
+    // Hệ thống TTS (Web Speech API)
+    let chineseVoices = [];
+    const synth = window.speechSynthesis;
+
+    function loadVoices() {
+        const voices = synth.getVoices();
+        chineseVoices = voices.filter(v => v.lang.includes('zh') || v.lang.includes('cmn') || v.lang.includes('Chinese'));
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '';
+        
+        if (chineseVoices.length === 0) {
+            const opt = document.createElement('option');
+            opt.textContent = 'Trợ giúp giọng đọc mặc định của trình duyệt';
+            voiceSelect.appendChild(opt);
+        } else {
+            chineseVoices.forEach((voice, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `${voice.name} (${voice.lang})`;
+                voiceSelect.appendChild(opt);
+            });
+        }
+    }
+
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+    }
+    loadVoices();
+
+    function speakText(text) {
+        if (synth.speaking) {
+            synth.cancel();
+        }
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = parseFloat(document.getElementById('speedSelect').value);
+        
+        const voiceIndex = document.getElementById('voiceSelect').value;
+        if (chineseVoices.length > 0 && chineseVoices[voiceIndex]) {
+            utterance.voice = chineseVoices[voiceIndex];
+        } else {
+            utterance.lang = 'zh-CN';
+        }
+        synth.speak(utterance);
+    }
+
+    // Render giao diện câu hỏi
+    function renderQuestions() {
+        // Render Listening
+        const listeningContainer = document.getElementById('listening-questions');
+        listeningContainer.innerHTML = '';
+        listeningData.forEach((q, index) => {
+            let optionsHTML = '';
+            q.options.forEach((opt, optIndex) => {
+                optionsHTML += `<li><label><input type="radio" name="q_${q.id}" value="${optIndex}"> ${String.fromCharCode(65 + optIndex)}. ${opt}</label></li>`;
+            });
+
+            const html = `
+                <div class="question-card" id="card_${q.id}">
+                    <div class="question-title">Câu ${q.id}: ${q.statement ? 'Nhận định: ' + q.statement : q.question}</div>
+                    <div class="audio-box">
+                        <button class="btn-primary" onclick="speakText('${q.audio.replace(/'/g, "\\'")}')">🔊 Nghe đoạn audio</button>
+                    </div>
+                    <ul class="options-list">${optionsHTML}</ul>
+                    <div class="transcript-box" id="transcript_${q.id}"><strong>Transcript (Audio):</strong> ${q.audio}</div>
+                    <div class="result-box" id="result_${q.id}"></div>
+                </div>
+            `;
+            listeningContainer.innerHTML += html;
+        });
+
+        // Render Reading
+        const readingContainer = document.getElementById('reading-questions');
+        readingContainer.innerHTML = '';
+        readingData.forEach((q, index) => {
+            let optionsHTML = '';
+            q.options.forEach((opt, optIndex) => {
+                optionsHTML += `<li><label><input type="radio" name="q_${q.id}" value="${optIndex}"> ${String.fromCharCode(65 + optIndex)}. ${opt}</label></li>`;
+            });
+
+            let passageHTML = q.passage ? `<div style="background: #eef2f7; padding: 8px; margin-bottom: 8px; border-radius: 4px; font-style: italic;">${q.passage}</div>` : '';
+
+            const html = `
+                <div class="question-card" id="card_${q.id}">
+                    ${passageHTML}
+                    <div class="question-title">Câu ${q.id}: ${q.text}</div>
+                    <ul class="options-list">${optionsHTML}</ul>
+                    <div class="result-box" id="result_${q.id}"></div>
+                </div>
+            `;
+            readingContainer.innerHTML += html;
+        });
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+
+        if (tabName === 'listening') {
+            document.querySelector('.tabs button:nth-child(1)').classList.add('active');
+            document.getElementById('listening-section').classList.add('active');
+        } else {
+            document.querySelector('.tabs button:nth-child(2)').classList.add('active');
+            document.getElementById('reading-section').classList.add('active');
+        }
+    }
+
+    function submitTest() {
+        let correctCount = 0;
+        const allQuestions = [...listeningData, ...readingData];
+
+        allQuestions.forEach(q => {
+            const radios = document.getElementsByName(`q_${q.id}`);
+            let selectedValue = -1;
+            for (let r of radios) {
+                if (r.checked) {
+                    selectedValue = parseInt(r.value);
+                    break;
+                }
+            }
+
+            const resultDiv = document.getElementById(`result_${q.id}`);
+            resultDiv.style.display = 'block';
+
+            // Nếu là câu hỏi nghe, hiển thị transcript sau khi nộp bài
+            const transcriptDiv = document.getElementById(`transcript_${q.id}`);
+            if (transcriptDiv) {
+                transcriptDiv.style.display = 'block';
+            }
+
+            if (selectedValue === q.answer) {
+                correctCount++;
+                resultDiv.className = 'result-box correct';
+                resultDiv.textContent = 'Đúng';
+            } else {
+                resultDiv.className = 'result-box incorrect';
+                const correctLetter = String.fromCharCode(65 + q.answer);
+                resultDiv.textContent = `Sai (Đáp án đúng: ${correctLetter}. ${q.options[q.answer]})`;
+            }
+        });
+
+        const scoreboard = document.getElementById('score-board');
+        scoreboard.textContent = `Kết quả tổng kết: Bạn đã trả lời đúng ${correctCount} / ${allQuestions.length} câu.`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.onload = renderQuestions;
+</script>
+
+</body>
+</html>
